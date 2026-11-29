@@ -22,11 +22,12 @@ import {
 import { errorMessage, formatBytes, formatDate, shortHash } from "@/lib/format";
 import { sha256Hex } from "@/lib/hash";
 import { saveLocalRecord } from "@/lib/local-records";
+import { saveVaultEntry } from "@/lib/vault";
 import type { SelloRecord } from "@/lib/types";
 import { Dropzone } from "./Dropzone";
 import { Icon } from "./icons";
 
-type Picked = { name: string; size: number; hash: `0x${string}` };
+type Picked = { name: string; size: number; hash: `0x${string}`; file: File };
 
 const contractConfigured =
   CONTRACT_ADDRESS.toLowerCase() !== zeroAddress.toLowerCase();
@@ -51,9 +52,11 @@ function CopyButton({ value }: { value: string }) {
 
 function VerifyPanel({
   fingerprint,
+  file,
   onRegistered,
 }: {
   fingerprint: `0x${string}`;
+  file: File | null;
   onRegistered: () => void;
 }) {
   const { address, isConnected } = useConnection();
@@ -74,6 +77,21 @@ function VerifyPanel({
   const registeredBy = data?.[1];
   const registeredAt = data?.[2];
   const recordTitle = data?.[3];
+
+  const [vaulted, setVaulted] = useState(false);
+
+  useEffect(() => {
+    if (!registered || !file) return;
+    let active = true;
+    void saveVaultEntry(fingerprint, file)
+      .then(() => {
+        if (active) setVaulted(true);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [registered, file, fingerprint]);
 
   const [titleInput, setTitleInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -233,6 +251,12 @@ function VerifyPanel({
             <Icon name="external" className="h-4 w-4" />
           </a>
         ) : null}
+        {vaulted ? (
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-100/80 px-3 py-1 text-xs font-medium text-emerald-800">
+            <Icon name="check" className="h-3.5 w-3.5" />
+            Copia guardada en este navegador · ábrela desde “Mi perfil”
+          </p>
+        ) : null}
       </div>
     );
   }
@@ -362,7 +386,7 @@ export function VerifyTab({
     try {
       const hash = await sha256Hex(await file.arrayBuffer());
       if (requestId.current !== id) return;
-      setPicked({ name: file.name, size: file.size, hash });
+      setPicked({ name: file.name, size: file.size, hash, file });
     } catch {
       if (requestId.current === id) {
         setReadError("No pudimos leer el archivo. Intenta de nuevo.");
@@ -452,6 +476,7 @@ export function VerifyTab({
           <VerifyPanel
             key={fingerprint}
             fingerprint={fingerprint}
+            file={picked?.file ?? null}
             onRegistered={onRegistered}
           />
         </section>

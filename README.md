@@ -67,6 +67,9 @@ La web tiene tres pestañas, todo calculado en el navegador:
   Acepta texto plano (.txt, .md, .json, .csv) y extrae el texto de PDFs.
 - **Mi perfil** — lista los sellos de la wallet conectada (desde los eventos del
   contrato en Fuji), con fecha, huella y enlace a la transacción en Snowtrace.
+  Al sellar (o al adjuntar después la copia exacta), el archivo queda en una
+  bóveda local del navegador (IndexedDB) y puede abrirse desde aquí; la
+  blockchain solo guarda la huella, nunca el contenido.
 
 El contrato expone tres funciones:
 

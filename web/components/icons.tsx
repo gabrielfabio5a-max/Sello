@@ -12,7 +12,8 @@ export type IconName =
   | "search"
   | "refresh"
   | "file"
-  | "wallet";
+  | "wallet"
+  | "download";
 
 const ICONS: Record<IconName, string[]> = {
   shield: [
@@ -48,6 +49,7 @@ const ICONS: Record<IconName, string[]> = {
     "M3 7v11a2 2 0 002 2h14a1 1 0 001-1V9a1 1 0 00-1-1H5a2 2 0 01-2-2z",
     "M16 13.5h2",
   ],
+  download: ["M12 4v12", "M7 11l5 5 5-5", "M4 20h16"],
 };
 
 export function Icon({
