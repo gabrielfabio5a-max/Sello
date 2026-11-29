@@ -4,9 +4,9 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sello · Registro verificable de medios",
+  title: "Sello · Verifica, sella y detecta alteraciones",
   description:
-    "Registra la huella SHA-256 de una noticia o video y cualquiera puede verificar su integridad en Avalanche Fuji.",
+    "Sella la huella SHA-256 de tus archivos, detecta cambios y verifica su integridad en Avalanche Fuji sin subir nada a un servidor.",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="es">
-      <body>
+      <body className="min-h-screen font-sans text-slate-900 antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

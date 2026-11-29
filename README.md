@@ -34,7 +34,7 @@ ya escrito, y la verificación no depende de la base de datos de una empresa.
 | Contrato       | [`0x9C0eb8Ab3A42EEB122d774B6089AAEfcdA6BD4aB`](https://testnet.snowtrace.io/address/0x9C0eb8Ab3A42EEB122d774B6089AAEfcdA6BD4aB) |
 | Código fuente  | [Verificado en Snowtrace — pestaña Contract/Code](https://testnet.snowtrace.io/address/0x9C0eb8Ab3A42EEB122d774B6089AAEfcdA6BD4aB#code) (solc `0.8.34`, optimizer 200 runs, MIT) |
 | Despliegue     | [tx `0x120e…a6d5`](https://testnet.snowtrace.io/tx/0x120ee3ae666aa54b463658164dc09025029592492f75eb9bdd4592b8671aa6d5) |
-| Huellas registradas | 2 (al 25-11-2026)                                                                             |
+| Huellas registradas | 9 (al 29-11-2026)                                                                             |
 
 ### Registros de ejemplo
 
@@ -54,9 +54,19 @@ registrada", que es lo que se ve en la demo.
 
 ```
 contracts/   Contrato Solidity + Hardhat 3 (viem) + despliegue con Ignition
-web/         App Next.js (wagmi + viem), una sola pantalla
+web/         App Next.js: verificar/sellar, comparador de cambios y perfil personal
 demo/        Archivos de ejemplo (original y adulterado) para la demostración
 ```
+
+La web tiene tres pestañas, todo calculado en el navegador:
+
+- **Verificar / Sellar** — calcula el SHA-256 de cualquier archivo y lo consulta
+  en el contrato; si no está registrado, permite sellarlo firmando con la wallet.
+- **Detectar cambios** — compara dos archivos (original y sospechoso), muestra
+  el porcentaje de similitud y resalta en rojo lo eliminado y en verde lo añadido.
+  Acepta texto plano (.txt, .md, .json, .csv) y extrae el texto de PDFs.
+- **Mi perfil** — lista los sellos de la wallet conectada (desde los eventos del
+  contrato en Fuji), con fecha, huella y enlace a la transacción en Snowtrace.
 
 El contrato expone tres funciones:
 
